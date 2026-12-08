@@ -10,16 +10,23 @@ public class AuthController : ControllerBase
 {
     private readonly RegistraUsuarioUseCase _registraUsuarioUseCase;
     private readonly LoginUseCase _loginUseCase;
+    private readonly IConfiguration _configuration;
 
-    public AuthController(RegistraUsuarioUseCase registraUsuarioUseCase, LoginUseCase loginUseCase)
+    public AuthController(
+        RegistraUsuarioUseCase registraUsuarioUseCase,
+        LoginUseCase loginUseCase,
+        IConfiguration configuration)
     {
         _registraUsuarioUseCase = registraUsuarioUseCase;
         _loginUseCase = loginUseCase;
+        _configuration = configuration;
     }
 
     [HttpPost("registrar")]
     public async Task<IActionResult> Registrar([FromBody] RegistrarUsuarioRequest request)
     {
+        if (_configuration["Registro:Habilitado"] != "true")
+            return NotFound();
         try
         {
             var usuario = await _registraUsuarioUseCase.ExecutarAsync(request.Nome, request.Email, request.Senha);
