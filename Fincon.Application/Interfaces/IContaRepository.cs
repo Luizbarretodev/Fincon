@@ -10,9 +10,9 @@ namespace Fincon.Application.Interfaces;
 public interface IContaRepository
 {
     Task<List<Conta>> ListarAsync();
-    Task<bool> ExisteAsync(Guid id);
+    Task<bool> ExisteAsync(Guid id, Guid usuarioId);
     Task CriaContaAsync(Conta conta);
-    Task<Conta?> ObterPorIdAsync(Guid id);
-    Task AtualizarAsync(Conta conta);
-    Task ExcluirAsync(Guid id);
+    Task<Conta?> ObterPorIdAsync(Guid id, Guid usuarioId);
+    Task AtualizarAsync(Conta conta, Guid usuarioId);
+    Task ExcluirAsync(Guid id, Guid usuarioId);
 }

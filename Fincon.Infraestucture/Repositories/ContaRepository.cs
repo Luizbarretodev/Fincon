@@ -24,7 +24,7 @@ public class ContaRepository : IContaRepository
         return await _context.Contas.ToListAsync();
     }
 
-    public async Task<bool> ExisteAsync(Guid id)
+    public async Task<bool> ExisteAsync(Guid id, Guid usuarioId)
     {
         return await _context.Contas.AnyAsync(c => c.Id == id);
     }
@@ -34,20 +34,20 @@ public class ContaRepository : IContaRepository
         await _context.SaveChangesAsync();
     }
 
-    public async Task<Conta?> ObterPorIdAsync(Guid id)
+    public async Task<Conta?> ObterPorIdAsync(Guid id, Guid usuarioId)
     {
-        return await _context.Contas.FindAsync(id);
+        return await _context.Contas.FirstOrDefaultAsync(c => c.Id == id);
     }
 
-    public async Task AtualizarAsync(Conta conta)
+    public async Task AtualizarAsync(Conta conta, Guid usuarioId)
     {
         _context.Contas.Add(conta);
         await _context.SaveChangesAsync();
     }
 
-    public async Task ExcluirAsync(Guid id)
+    public async Task ExcluirAsync(Guid id, Guid usuarioId)
     {
-        var conta = await _context.Contas.FindAsync(id);
+        var conta = await _context.Contas.FirstOrDefaultAsync(c => c.Id == id);
         if (conta != null)
         {
             _context.Contas.Remove(conta);
